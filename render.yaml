@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-statuspage
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init statuspage
+      fi
+      go mod tidy
+      go build -o statuspage .
+    startCommand: ./statuspage
